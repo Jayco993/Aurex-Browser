@@ -12,9 +12,21 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: rm gradle/gradle-daemon-jvm.properties
-      - run: gradle assembleDebug
+      - name: Prepare clone
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          rm -f gradle/gradle-daemon-jvm.properties
+          sed -i 's/release {/release { applicationIdSuffix = ".clone"; manifestPlaceholders["appLabel"] = "Aurex Clone"/' app/build.gradle.kts
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/clone.jks"
+      - name: Build
+        env:
+          AUREX_KEYSTORE_FILE: ${{ runner.temp }}/clone.jks
+          AUREX_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          AUREX_KEY_ALIAS: aurex
+          AUREX_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: gradle assembleRelease
       - uses: actions/upload-artifact@v4
         with:
           name: aurex-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/release/*.apk

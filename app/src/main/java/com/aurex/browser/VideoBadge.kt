@@ -14,7 +14,7 @@ if(window.__aurexBadge)return;window.__aurexBadge=1;
 var B=window.AurexMedia,T='$token';
 if(!B||!B.badgeOn)return;
 var on=B.badgeOn.bind(B),pick=B.badgePick.bind(B);
-var badges=new Map(),host=null,root=null,frame=0;
+var badges=new Map(),host=null,root=null,frame=0,at=0,enabled=false;
 function isAd(v){return /(^|[\s_-])(ad|ads|advert|preroll|sponsor)([\s_-]|${'$'})/i.test(v.id+' '+v.className)||(v.duration>0&&v.duration<3);}
 function src(v){
 var l=[v.currentSrc,v.src];
@@ -33,7 +33,7 @@ function draw(){
 if(document.hidden||!document.documentElement)return;
 var videos=document.querySelectorAll('video');
 if(!videos.length&&!badges.size)return;
-var enabled=on(),live=new Set();
+if(Date.now()-at>1000){at=Date.now();enabled=on();}var live=new Set();
 if(enabled)videos.forEach(function(v){
 var r=v.getBoundingClientRect();
 if(r.width<120||r.height<70||isAd(v))return;
