@@ -11771,6 +11771,9 @@ private val DEFAULT_VIDEO_POSTER: Bitmap by lazy { Bitmap.createBitmap(16, 16, B
         disableAlgorithmicDarkening(this)
         runCatching { CookieManager.getInstance().setAcceptThirdPartyCookies(this, !tab.incognito && thirdPartyCookies) }
         addJavascriptInterface(WebBridge(tab), "AurexMedia")
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            runCatching { WebViewCompat.addDocumentStartJavaScript(this, VideoBadge.JS, setOf("*")) }
+        }
         // Fix 3: AurexMediaBridge handles service start/stop from JS video-state callbacks.
         addJavascriptInterface(AurexMediaBridge(tab), "AurexMediaBridge")
         // Lets the document-start script ask the filter engine before a script sends a request (see AdBlocker.NET_GUARD_JS).
@@ -13644,6 +13647,22 @@ private val DEFAULT_VIDEO_POSTER: Bitmap by lazy { Bitmap.createBitmap(16, 16, B
             act.runOnUiThread {
                 Haptics.fire(null, Hx.ERROR)
                 notify("This download cannot be saved")
+            }
+        }
+
+        /** Whether the per-video download buttons are shown: follows the same settings as the floating button. */
+        @JavascriptInterface
+        fun badgeOn(): Boolean = videoDownload && downloadFab
+
+        /** A per-video download button was tapped. A blob: video has no link, so the page route is used. */
+        @JavascriptInterface
+        fun badgePick(token: String?, url: String?, frame: String?) {
+            if (token != VideoBadge.token) return
+            act.runOnUiThread {
+                if (!url.isNullOrBlank()) {
+                    addMedia(tab, url, frame, confirmed = true)
+                    download(url)
+                } else downloadPlayingPage()
             }
         }
 
