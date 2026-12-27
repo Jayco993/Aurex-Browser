@@ -64,7 +64,7 @@ private val VERSION_DIGITS_RE = Regex("\\d+")
  *    Android's installer (which only accepts an update signed with the same key as the installed app).
  */
 object Updater {
-    const val REPO = "aman-nitb-cse/Aurex-Browser"
+    const val REPO = "Jayco993/Aurex-Browser"
     /** This many releases (or more) behind: the update can no longer be postponed. */
     const val FORCE_BEHIND = 2
     private const val API = "https://api.github.com/repos/$REPO/releases?per_page=30"
