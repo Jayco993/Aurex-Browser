@@ -179,7 +179,7 @@ class FileViewerActivity : ComponentActivity() {
         enableEdgeToEdge(statusBarStyle = fvBarStyle, navigationBarStyle = fvBarStyle)
         SystemNavBarHelper.apply(
             this, initDark, hideGesturePill = true,
-            windowBgArgb = if (initDark) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt()
+            windowBgArgb = if (initDark) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt()
         )
         val glass = sp.getFloat("glass", 0.86f)
         val hapticsOn = sp.getBoolean("haptics", true)
@@ -194,7 +194,7 @@ class FileViewerActivity : ComponentActivity() {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
                 AurexTheme(
-                    accent = Color(0xFF0A84FF),
+                    accent = Color(0xFFD46A94),
                     glass = glass,
                     haptics = hapticsOn,
                     glow = glowOn,
@@ -203,7 +203,7 @@ class FileViewerActivity : ComponentActivity() {
                     bgGlow = bgGlow,
                     hideGesturePill = true,
                     manageSystemBars = !inPresentMode,
-                    darkWindowBgArgb = 0xFF10141F.toInt(),
+                    darkWindowBgArgb = 0xFF151C3C.toInt(),
                     lightWindowBgArgb = 0xFFFFFFFF.toInt()
                 ) {
                     androidx.compose.runtime.CompositionLocalProvider(LocalViewerScrollBridge provides scrollBridge) {
@@ -239,7 +239,7 @@ class FileViewerActivity : ComponentActivity() {
         WindowCompat.getInsetsController(window, window.decorView).show(WindowInsetsCompat.Type.statusBars())
         SystemNavBarHelper.apply(
             this, isDark, hideGesturePill = true,
-            windowBgArgb = if (isDark) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt()
+            windowBgArgb = if (isDark) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt()
         )
     }
 
@@ -549,14 +549,14 @@ private fun FileViewerScreen(
             if (!searchOpen) {
                 SystemNavBarHelper.apply(
                     hostAct, dark, hideGesturePill = true,
-                    windowBgArgb = if (dark) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt()
+                    windowBgArgb = if (dark) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt()
                 )
             }
         }
     }
     // Unified DOC-grade calm reading canvas across EVERY document/file format (PDF, PPTX, DOC/DOCX, Sheets, HTML/MD/EPUB/SVG, Code, Image, Archive)
     val viewerBg = when {
-        dark -> Color(0xFF10141F)
+        dark -> Color(0xFF151C3C)
         effectiveKind in setOf(FileKind.PDF, FileKind.PPTX) -> Color(0xFFF2F4F8)
         else -> Color.White
     }
@@ -1446,7 +1446,7 @@ private fun HtmlWebViewerBody(
     findStepDir: Int = 1,
     onFindResult: ((Int, Int) -> Unit)? = null
 ) {
-    val bgInt = if (dark) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt()
+    val bgInt = if (dark) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt()
     // Strip any untrusted `<script>` blocks so we can safely run Aurex's own WebGlowFind engine offline!
     val safeHtml = remember(html) {
         html.replace(HTML_VIEW_SCRIPT_RE, "")
@@ -1636,7 +1636,7 @@ private fun TextCodeViewerBody(
 
     val loaded = rawText
     if (loaded == null) {
-        ViewerDelayedLoadingHint("Reading text…", topPad, if (dark) Color(0xFF10141F) else Color.White)
+        ViewerDelayedLoadingHint("Reading text…", topPad, if (dark) Color(0xFF151C3C) else Color.White)
         return
     }
 
@@ -1728,7 +1728,7 @@ private fun TextCodeViewerBody(
                         userScrollEnabled = !zoomState.isZoomed,
                         contentPadding = PaddingValues(start = 0.dp, end = 0.dp, top = topPad, bottom = 92.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()),
                         verticalArrangement = Arrangement.spacedBy(0.dp),
-                        modifier = Modifier.fillMaxSize().background(if (dark) Color(0xFF10141F) else Color.White)
+                        modifier = Modifier.fillMaxSize().background(if (dark) Color(0xFF151C3C) else Color.White)
                     ) {
                     itemsIndexed(lineChunks, key = { idx, _ -> idx }) { cIdx, chunk ->
                         val chunkTxt = remember(chunk) { chunk.joinToString("\n") }
@@ -1910,7 +1910,7 @@ private fun buildRichDocAnnotatedString(
     if (spans.isEmpty()) {
         append(fallbackText)
         if (defaultBold) {
-            addStyle(SpanStyle(fontWeight = FontWeight.ExtraBold, color = if (dark) Color.White else Color(0xFF060912)), 0, length)
+            addStyle(SpanStyle(fontWeight = FontWeight.ExtraBold, color = if (dark) Color.White else Color(0xFF0F1734)), 0, length)
         }
         return@buildAnnotatedString
     }
@@ -1936,7 +1936,7 @@ private fun buildRichDocAnnotatedString(
             else -> null
         }
         val isBold = sp.bold || defaultBold
-        val boldInk = if (dark) Color.White else Color(0xFF060912)
+        val boldInk = if (dark) Color.White else Color(0xFF0F1734)
         val runColor = if (sp.colorArgb != null) adaptOfficeColor(sp.colorArgb, if (isBold) boldInk else defaultInk, dark)
         else if (isBold) boldInk else defaultInk
         addStyle(
@@ -1984,7 +1984,7 @@ private fun DocxViewerBody(
     onCopy: (String, String) -> Unit
 ) {
     val dark = LocalPalette.current.dark
-    val docSurface = if (dark) Color(0xFF10141F) else Color.White
+    val docSurface = if (dark) Color(0xFF151C3C) else Color.White
     val cachedBlocks = remember(rf.localFile.absolutePath, dark) { FileViewerEngine.peekCachedDocx(rf.localFile, dark) }
     var blocks by remember(rf.localFile.absolutePath, dark) { mutableStateOf<List<DocBlock>?>(cachedBlocks) }
     LaunchedEffect(rf.localFile.absolutePath, dark) {
@@ -2148,7 +2148,7 @@ private fun DocxViewerBody(
                                 (maxSpanSp * fontScale * b.lineHeightMult.coerceIn(1.22f, 2.1f)).sp
                             }
                             val textAlign = docAlignFromInt(b.alignment)
-                            val paraInk = if (b.headingLevel > 0) (if (dark) Color.White else Color(0xFF060912))
+                            val paraInk = if (b.headingLevel > 0) (if (dark) Color.White else Color(0xFF0F1734))
                             else defaultInk.copy(alpha = if (dark) 0.86f else 0.88f)
                             val paraFontFam = remember(b.spans) {
                                 resolveDocFontFamily(b.spans.firstOrNull()?.fontFamily ?: RichOfficeParser.FONT_SANS)
@@ -2188,7 +2188,7 @@ private fun DocxViewerBody(
                                     )
                             ) {
                                 if (marker != null) {
-                                    val bulletInk = if (dark) Color.White.copy(alpha = 0.94f) else Color(0xFF111521)
+                                    val bulletInk = if (dark) Color.White.copy(alpha = 0.94f) else Color(0xFF182146)
                                     Row(Modifier.fillMaxWidth()) {
                                         Text(
                                             marker,
@@ -2456,7 +2456,7 @@ private fun SpreadsheetViewerBody(
     onCopy: (String, String) -> Unit
 ) {
     val dark = LocalPalette.current.dark
-    val sheetSurface = if (dark) Color(0xFF10141F) else Color.White
+    val sheetSurface = if (dark) Color(0xFF151C3C) else Color.White
     val pal = FindGlowPalette.of(dark)
     val density = LocalDensity.current
     val cachedSheets = remember(rf.localFile.absolutePath) { FileViewerEngine.peekCachedSheets(rf.localFile) }
@@ -2978,7 +2978,7 @@ private fun AccuratePositionedSlideCanvas(
         val raw = slide.bgColorArgb
         if (raw != null) isLightArgb(raw) else true
     }
-    val defaultInk = if (lightCanvas) Color(0xFF111521) else Color(0xFFF4F7FC)
+    val defaultInk = if (lightCanvas) Color(0xFF182146) else Color(0xFFF4F7FC)
     val pal = FindGlowPalette.of(!lightCanvas)
     val borderCol = when {
         activeMatch != null -> pal.activeRim
@@ -3232,7 +3232,7 @@ private fun AccuratePositionedSlideCanvas(
                                         if (cell.hMerge) return@forEach
                                         val cFill = cell.bgColorArgb?.let { Color(it) } ?: Color.Transparent
                                         val cLight = cell.bgColorArgb?.let { isLightArgb(it) } ?: lightCanvas
-                                        val cDefaultInk = if (cLight) Color(0xFF111521) else Color(0xFFF4F7FC)
+                                        val cDefaultInk = if (cLight) Color(0xFF182146) else Color(0xFFF4F7FC)
                                         val cBorder = cell.borderColorArgb?.let { Color(it) } ?: defaultInk.copy(alpha = 0.16f)
                                         val vAl = when (cell.verticalAnchor) {
                                             0 -> Alignment.TopStart
@@ -3321,7 +3321,7 @@ private fun AccuratePositionedSlideCanvas(
                         val shapeIsLight = el.fillColorArgb?.let { isLightArgb(it) }
                             ?: el.fillGradientColors.firstOrNull()?.let { isLightArgb(it) }
                             ?: lightCanvas
-                        val shapeDefaultInk = if (shapeIsLight) Color(0xFF111521) else Color(0xFFF4F7FC)
+                        val shapeDefaultInk = if (shapeIsLight) Color(0xFF182146) else Color(0xFFF4F7FC)
                         val vAlign = when {
                             el.anchorCenter && el.verticalAnchor == 1 -> Alignment.Center
                             el.anchorCenter && el.verticalAnchor == 2 -> Alignment.BottomCenter
@@ -3569,7 +3569,7 @@ private fun SlideVisualCanvas(
     }
     val canvasDark = !lightCanvas
     val pal = FindGlowPalette.of(canvasDark)
-    val primaryInk = if (lightCanvas) Color(0xFF111521) else Color(0xFFF4F7FC)
+    val primaryInk = if (lightCanvas) Color(0xFF182146) else Color(0xFFF4F7FC)
     val secondaryInk = if (lightCanvas) Color(0xFF475569) else Color(0xFFA9B4C9)
     val borderCol = when {
         activeMatch != null -> pal.activeRim
@@ -4231,7 +4231,7 @@ private fun EpubViewerBody(
     }
     val list = chapters
     if (list == null) {
-        ViewerDelayedLoadingHint("Opening eBook…", topPad, if (dark) Color(0xFF10141F) else Color.White)
+        ViewerDelayedLoadingHint("Opening eBook…", topPad, if (dark) Color(0xFF151C3C) else Color.White)
         return
     }
     if (list.isEmpty()) {
@@ -4752,7 +4752,7 @@ private fun PresentModeOverlay(
                 if (activity != null) {
                     SystemNavBarHelper.apply(
                         activity, dark, hideGesturePill = true,
-                        windowBgArgb = if (dark) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt()
+                        windowBgArgb = if (dark) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt()
                     )
                 }
             }

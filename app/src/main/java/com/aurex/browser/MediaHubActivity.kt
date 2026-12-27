@@ -715,7 +715,7 @@ class MediaHubActivity : ComponentActivity() {
         hubComposeView.setContent {
                 androidx.compose.runtime.CompositionLocalProvider(LocalViewerScrollBridge provides scrollBridge) {
             AurexTheme(
-                accent = Color(0xFF0A84FF),
+                accent = Color(0xFFD46A94),
                 glass = glassState,
                 haptics = hapticsState,
                 glow = glowState,
@@ -1479,7 +1479,7 @@ private fun MediaHubScreen(
     Box(Modifier.fillMaxSize()) {
         // Layer 1: Live GPU-recorded backdrop host (AppBackground + scrolling content)
         GlassBackdropHost(backdrop = backdrop, modifier = Modifier.fillMaxSize()) {
-            AppBackground()
+            AppBackground(art = "player")
             val topPad = 70.dp
             val miniAudioUp = !selecting && !searchOpen && (
         AudioEngine.hasTrack ||
@@ -3765,7 +3765,7 @@ private fun ContinueWatchingHistoryRow(
                             listOf(
                                 accent.copy(alpha = 0.24f),
                                 Color(0xFF131826),
-                                Color(0xFF0A0D16)
+                                Color(0xFF0F1734)
                             )
                         )
                     )
@@ -4096,7 +4096,7 @@ private fun OnlineContinueWatchingCard(
                         listOf(
                             accent.copy(alpha = 0.28f),
                             Color(0xFF131826),
-                            Color(0xFF0A0D16)
+                            Color(0xFF0F1734)
                         )
                     )
                 )

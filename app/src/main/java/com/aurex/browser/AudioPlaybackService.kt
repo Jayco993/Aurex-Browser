@@ -106,7 +106,7 @@ internal object AudioEngine {
     var sleepEndsAtMs by mutableLongStateOf(0L)
     var activeMeta by mutableStateOf<AudioTrackMeta?>(null)
     var errorText by mutableStateOf<String?>(null)
-    var accentColorInt by mutableIntStateOf(0xFF0A84FF.toInt())
+    var accentColorInt by mutableIntStateOf(0xFFD46A94.toInt())
 
     val hasTrack: Boolean get() = queue.isNotEmpty()
     val currentTrack: AudioTrackItem? get() = queue.getOrNull(currentIndex)
@@ -601,7 +601,7 @@ internal object AudioEngine {
             album = "",
             formatTag = buildFormatPill(item.formatTag, 0, item.sizeBytes),
             artBmp = null,
-            ambientColor = Color(0xFF1F273B)
+            ambientColor = Color(0xFF2A3566)
         )
         activeMeta = fallbackMeta
         val ctx = appCtx ?: return

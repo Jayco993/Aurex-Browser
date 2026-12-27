@@ -52,7 +52,7 @@ class BrowserMediaService : Service() {
     private var mediaHost: String = ""
     private var mediaUrl: String = ""
     private var mediaArtUrl: String = ""
-    private var accent: Int = 0xFF0A84FF.toInt()
+    private var accent: Int = 0xFFD46A94.toInt()
     @Volatile private var isPlaying = false
     private var shown = false          // the notification exists (playing, or paused and still dismissible)
     private var fgUp = false           // currently the foreground notification

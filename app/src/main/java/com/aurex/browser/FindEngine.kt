@@ -90,7 +90,7 @@ internal object FindGlowPalette {
         activeGlowInner = Color(0x70FF9F0A),
         activeGlowOuter = Color(0x33FF9F0A),
         activeRim = Color(0xFFFFE57F),
-        activeFg = Color(0xFF0A0D14),
+        activeFg = Color(0xFF0F1734),
         badgeBg = Color(0x30FF9F0A),
         badgeRim = Color(0x66FF9F0A),
         badgeFg = Color(0xFFFFBD4A),

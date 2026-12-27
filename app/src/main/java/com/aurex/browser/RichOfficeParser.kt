@@ -651,7 +651,7 @@ internal object RichOfficeParser {
             if (charSt != null) eff = eff.overlayWith(charSt)
             eff = eff.overlayWith(runStyle)
             val ul = eff.underline ?: hyperlink
-            val col = eff.colorArgb ?: if (hyperlink) (theme.schemeColors["hlink"] ?: 0xFF0A84FF.toInt()) else null
+            val col = eff.colorArgb ?: if (hyperlink) (theme.schemeColors["hlink"] ?: 0xFFD46A94.toInt()) else null
             return DocSpan(
                 text = text,
                 bold = eff.bold == true,

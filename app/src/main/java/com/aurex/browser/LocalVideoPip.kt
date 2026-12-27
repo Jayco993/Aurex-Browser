@@ -169,7 +169,7 @@ internal object LocalVideoPip {
             .putExtra(BrowserMediaService.EXTRA_HOST, hostLabel)
             .putExtra(BrowserMediaService.EXTRA_URL, artTargetUrl)
             .putExtra(BrowserMediaService.EXTRA_ART_URL, "")
-            .putExtra(BrowserMediaService.EXTRA_ACCENT, 0xFF0A84FF.toInt())
+            .putExtra(BrowserMediaService.EXTRA_ACCENT, 0xFFD46A94.toInt())
         runCatching {
             MediaNotif.attachLocal(app, pipLocalCtl)
             if (playing) {

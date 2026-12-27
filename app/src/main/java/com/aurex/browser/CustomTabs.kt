@@ -327,7 +327,7 @@ class CustomTabActivity : ComponentActivity() {
         val w = AurexWebView(this).apply {
             backgroundMediaActive = false
             sniffEnabled = false
-            setBackgroundColor(if (darkSite) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt())
+            setBackgroundColor(if (darkSite) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt())
             settings.apply {
                 javaScriptEnabled = true
                 domStorageEnabled = !isEphemeral
@@ -431,7 +431,7 @@ class CustomTabActivity : ComponentActivity() {
                     lastScriptUrl = ""
                     currentUrl = url
                     loadProgress = 0.12f
-                    val targetBg = if (darkSite) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt()
+                    val targetBg = if (darkSite) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt()
                     if ((view.background as? android.graphics.drawable.ColorDrawable)?.color != targetBg) {
                         view.setBackgroundColor(targetBg)
                     }
@@ -586,7 +586,7 @@ class CustomTabActivity : ComponentActivity() {
         ctComposeView.setContent {
                 androidx.compose.runtime.CompositionLocalProvider(LocalViewerScrollBridge provides scrollBridge) {
             AurexTheme(
-                accent = Color(sp.getInt("accent", 0xFF0A84FF.toInt())),
+                accent = Color(sp.getInt("accent", 0xFFD46A94.toInt())),
                 glass = sp.getFloat("glass", 0.86f),
                 haptics = sp.getBoolean("haptics", true),
                 glow = sp.getBoolean("glow", true),

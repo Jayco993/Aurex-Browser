@@ -80,7 +80,7 @@ import androidx.compose.ui.text.style.TextOverflow
 
 private val INSET = 16.dp
 private val INSET_ICON = 57.dp
-private val cBlue = Color(0xFF0A84FF)
+private val cBlue = Color(0xFFD46A94)
 private val cGreen = Color(0xFF34C759)
 private val cRed = Color(0xFFFF453A)
 private val cOrange = Color(0xFFFF9F0A)
@@ -237,12 +237,12 @@ private fun SGroup(header: String? = null, footer: String? = null, build: SBuild
 @Composable
 private fun Squircle(icon: ImageVector, color: Color, size: Dp = 27.dp) {
     val shape = RoundedCornerShape(size * 0.28f)
-    val lit = androidx.compose.ui.graphics.lerp(color, Color.White, 0.22f)
+    val glyph = if (color == cBlue || color == cRed || color == cPurple || color == cIndigo) Color(0xFFFFC2D4) else Color(0xFFFAE4DC)
     Box(
         Modifier
             .size(size)
             .clip(shape)
-            .background(Brush.verticalGradient(listOf(lit, color)))
+            .background(Brush.verticalGradient(listOf(Color(0xFF56699F), Color(0xFF3F5089))))
             .border(
                 0.6.dp,
                 Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.45f), Color.White.copy(alpha = 0.06f))),
@@ -250,7 +250,7 @@ private fun Squircle(icon: ImageVector, color: Color, size: Dp = 27.dp) {
             ),
         contentAlignment = Alignment.Center
     ) {
-        Icon(icon, null, tint = Color.White, modifier = Modifier.size(size * 0.58f))
+        Icon(icon, null, tint = glyph, modifier = Modifier.size(size * 0.58f))
     }
 }
 
@@ -1042,6 +1042,20 @@ private fun CreditsSettings(s: BrowserState, onClose: () -> Unit) {
 private fun AppearanceSettings(s: BrowserState, onOpenWallpaper: () -> Unit) {
     val appCtx = androidx.compose.ui.platform.LocalContext.current
     val hasWp = remember(StartWallpaper.version) { StartWallpaper.hasWallpaper(appCtx) }
+    val artScope = rememberCoroutineScope()
+    var artSlot by remember { androidx.compose.runtime.mutableStateOf("player") }
+    val artPicker = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri != null) {
+            val slot = artSlot
+            artScope.launch {
+                if (!ScreenArt.set(appCtx.applicationContext, slot, uri)) {
+                    android.widget.Toast.makeText(appCtx, "Couldn't use that picture", android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
     SettingsScroll {
         SGroup(header = "Theme") {
             seg("Theme", listOf("Auto", "Light", "Dark"), s.themeMode) { s.themeMode = it; s.save() }
@@ -1069,6 +1083,19 @@ private fun AppearanceSettings(s: BrowserState, onOpenWallpaper: () -> Unit) {
                 s.textZoom.toFloat(), 60f..180f, steps = 11,
                 onChange = { s.textZoom = it.roundToInt() }, onFinish = { s.applySettings(); s.save() }
             )
+        }
+        SGroup(header = "Backgrounds", footer = "Your own picture behind a screen. Looks best with the Dark theme.") {
+            ScreenArt.version
+            ScreenArt.SLOTS.forEach { (slot, name) ->
+                val has = ScreenArt.has(appCtx, slot)
+                act("$name picture", AppleIcons.Image, cTeal, value = if (has) "Change" else "Choose") {
+                    artSlot = slot
+                    artPicker.launch("image/*")
+                }
+                if (has) {
+                    act("Remove $name picture", destructive = true) { ScreenArt.remove(appCtx, slot) }
+                }
+            }
         }
         SGroup(
             header = "Start page",
@@ -2106,7 +2133,7 @@ fun SearchEngineIcon(name: String, size: Dp = 32.dp) {
         "startpage" -> Pair(Color(0xFF6554AF), "S")
         "ecosia" -> Pair(Color(0xFF00897B), "E")
         "yahoo" -> Pair(Color(0xFF6001D2), "Y!")
-        else -> Pair(Color(0xFF0A84FF), name.take(1).uppercase())
+        else -> Pair(Color(0xFFD46A94), name.take(1).uppercase())
     }
     Box(
         Modifier

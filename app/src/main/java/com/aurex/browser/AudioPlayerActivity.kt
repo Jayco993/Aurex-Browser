@@ -280,7 +280,7 @@ class AudioPlayerActivity : ComponentActivity() {
     }
 
     private fun loadFromIntent(i: Intent) {
-        val accentExtra = if (i.hasExtra("accent")) i.getIntExtra("accent", 0xFF0A84FF.toInt()) else null
+        val accentExtra = if (i.hasExtra("accent")) i.getIntExtra("accent", 0xFFD46A94.toInt()) else null
         val pathExtra = i.getStringExtra("path")?.takeIf { it.isNotBlank() }
         val urlExtra = i.getStringExtra("url")?.takeIf { it.isNotBlank() }
         val extUris = extractExternalUris(i)
@@ -565,7 +565,7 @@ class AudioPlayerActivity : ComponentActivity() {
         val artist = meta?.artist.orEmpty().ifBlank { "Aurex Player" }
         val formatPill = meta?.formatTag.orEmpty()
         val artImage: ImageBitmap? = remember(meta?.artBmp) { meta?.artBmp?.asImageBitmap() }
-        val ambient = meta?.ambientColor ?: Color(0xFF1F273B)
+        val ambient = meta?.ambientColor ?: Color(0xFF2A3566)
 
         val hasArtTint = meta?.artBmp != null
         val bgBrush = remember(ambient, hasArtTint) {
@@ -712,7 +712,7 @@ class AudioPlayerActivity : ComponentActivity() {
                             .align(Alignment.BottomEnd)
                             .padding(12.dp)
                             .clip(Capsule)
-                            .background(Color(0xFF0A0D16).copy(alpha = 0.72f), Capsule)
+                            .background(Color(0xFF0F1734).copy(alpha = 0.72f), Capsule)
                             .border(0.75.dp, Color.White.copy(alpha = 0.24f), Capsule)
                             .padding(horizontal = 9.dp, vertical = 6.dp)
                     ) {
@@ -867,7 +867,7 @@ class AudioPlayerActivity : ComponentActivity() {
                             .background(Color.White, CircleShape)
                     ) {
                         if (isBuffering) {
-                            CircularProgressIndicator(Modifier.size(26.dp), color = Color(0xFF0E1015), strokeWidth = 2.6.dp)
+                            CircularProgressIndicator(Modifier.size(26.dp), color = Color(0xFF131A38), strokeWidth = 2.6.dp)
                         } else {
                             AnimatedContent(
                                 targetState = isPlaying,
@@ -880,7 +880,7 @@ class AudioPlayerActivity : ComponentActivity() {
                                 Icon(
                                     if (playingNow) AppleIcons.Pause else AppleIcons.PlayArrow,
                                     if (playingNow) "Pause" else "Play",
-                                    tint = Color(0xFF0E1015),
+                                    tint = Color(0xFF131A38),
                                     modifier = Modifier.size(32.dp)
                                 )
                             }
@@ -1348,7 +1348,7 @@ internal fun extractAudioAmbientColor(bmp: Bitmap?, fallbackAccent: Color): Colo
         hsv[1] = if (hsv[1] < 0.12f) 0.22f else hsv[1].coerceIn(0.45f, 0.82f)
         hsv[2] = hsv[2].coerceIn(0.32f, 0.48f)
         Color(android.graphics.Color.HSVToColor(hsv))
-    }.getOrDefault(Color(0xFF1F273B))
+    }.getOrDefault(Color(0xFF2A3566))
 }
 
 internal fun decodeBoundedBitmap(bytes: ByteArray, maxDim: Int): Bitmap? = runCatching {

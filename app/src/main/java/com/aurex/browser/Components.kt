@@ -504,7 +504,7 @@ fun GlassSlider(
 ) {
     val view = LocalView.current
     val dark = LocalPalette.current.dark
-    val SliderBlue = if (dark) Color(0xFF0A84FF) else Color(0xFF007AFF)
+    val SliderBlue = if (dark) Color(0xFFD46A94) else Color(0xFFC4577F)
     val low = PerfTier.low
     val span = remember(valueRange) {
         (valueRange.endInclusive - valueRange.start).takeIf { it != 0f } ?: 1f

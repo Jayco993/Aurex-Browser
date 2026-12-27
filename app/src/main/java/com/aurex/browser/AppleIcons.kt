@@ -24,6 +24,12 @@ private fun rr(x: Float, y: Float, w: Float, h: Float, r: Float) =
 
 private class IconB(val b: ImageVector.Builder) {
     fun s(vararg d: String, alpha: Float = 1f, width: Float = 2.05f) = d.forEach {
+        // Soft halo under every line icon (takes the icon's tint).
+        b.addPath(
+            PathParser().parsePathString(it).toNodes(),
+            stroke = SolidColor(Color.Black), strokeAlpha = alpha * 0.28f, strokeLineWidth = width * 2f,
+            strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round
+        )
         b.addPath(
             PathParser().parsePathString(it).toNodes(),
             stroke = SolidColor(Color.Black), strokeAlpha = alpha, strokeLineWidth = width,
@@ -47,7 +53,7 @@ private fun icon(name: String, build: IconB.() -> Unit): ImageVector {
 }
 
 object AppleIcons {
-    val Download = icon("Download") { s("M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14") }
+    val Download = icon("Download") { s("M7 16H6a4 4 0 0 1-.6-7.9 6 6 0 0 1 11.7-1A4.5 4.5 0 0 1 18 16h-1", "M12 11v9M8.8 17l3.2 3 3.2-3") }
     val Refresh = icon("Refresh") { s("M21 4v5h-5", "M19.6 14.5a8 8 0 1 1-1.9-8.2L21 9") }
     val Visibility = icon("Visibility") {
         s("M2.5 12s3.4-6.5 9.5-6.5S21.5 12 21.5 12s-3.4 6.5-9.5 6.5S2.5 12 2.5 12z", circ(12f, 12f, 3f))
@@ -58,7 +64,7 @@ object AppleIcons {
     val Shield = icon("Shield") { s("M12 3l8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6z") }
     val Security = icon("Security") { s("M12 3l8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6z", "M8.8 12l2.4 2.4 4-4.6") }
     val Movie = icon("Movie") { s(rr(3.5f, 5f, 17f, 14f, 2.5f), "M8.5 5v14M15.5 5v14M3.5 12h5M15.5 12h5") }
-    val Search = icon("Search") { s(circ(11f, 11f, 6.5f), "M16 16l4.5 4.5") }
+    val Search = icon("Search") { s(circ(11f, 11f, 6.5f), "M16 16l4.5 4.5", "M11 8l.8 2.2L14 11l-2.2.8L11 14l-.8-2.2L8 11l2.2-.8z", width = 1.6f) }
     val Delete = icon("Delete") { s("M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5") }
     val DeleteSweep = Delete
     val Copy = icon("Copy") { s(rr(8.5f, 8.5f, 11.5f, 11.5f, 2.5f), "M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5") }
@@ -111,7 +117,7 @@ object AppleIcons {
         f(circ(7.6f, 11f, 1.15f), circ(9.8f, 7.2f, 1.15f), circ(14.6f, 7.2f, 1.15f))
     }
     val Language = icon("Globe") { s(circ(12f, 12f, 9f), "M3 12h18", "M12 3c3 3 3 15 0 18-3-3-3-15 0-18z") }
-    val Home = icon("House") { s("M4 11l8-7 8 7", "M6 9.5V20h12V9.5", "M10 20v-5.5h4V20") }
+    val Home = icon("House") { s("M3.5 11.5L12 4l8.5 7.5", "M6 10v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8", "M10 20v-4a2 2 0 0 1 4 0v4") }
     /** Rotation toggle, shown while the screen is LANDSCAPE: dimmed horizontal phone -> clockwise arrow -> solid upright phone with camera dot. */
     val RotateToPortrait = icon("RotatePortrait") {
         // Dimmed landscape outline (lower-left, cleanly broken around the solid upright phone)
@@ -145,7 +151,7 @@ object AppleIcons {
     val FolderZip = icon("Folder") { s("M3.5 7.5a2 2 0 0 1 2-2H10l2 2.5h6.5a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z") }
     val ContentCopy = icon("Copy") { s(rr(8.5f, 8.5f, 11.5f, 11.5f, 2.5f), "M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2") }
     val ClosedCaption = icon("Caption") { s(rr(3f, 5.5f, 18f, 13f, 3f), "M10.6 10.2a2.2 2.2 0 1 0 0 3.6", "M16.6 10.2a2.2 2.2 0 1 0 0 3.6") }
-    val Bookmark = icon("Bookmark") { s("M6.5 3.5h11v17L12 16l-5.5 4.5z") }
+    val Bookmark = icon("Bookmark") { s("M6.5 3.5h11v17L12 16l-5.5 4.5z", "M12 6.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z", width = 1.7f) }
     /** Private tab: hat and glasses. */
     val Incognito = icon("Incognito") {
         s(

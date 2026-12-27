@@ -4508,7 +4508,7 @@ class DownloadService : Service() {
         const val ACTION_CANCEL = "com.aurex.browser.DL_CANCEL"
         const val ACTION_RETRY = "com.aurex.browser.DL_RETRY"
 
-        private const val ACCENT = 0xFF0A84FF.toInt()
+        private const val ACCENT = 0xFFD46A94.toInt()
         private const val SEP = " · "
         @Volatile private var lastPostAt = 0L
         @Volatile private var lastSig = ""

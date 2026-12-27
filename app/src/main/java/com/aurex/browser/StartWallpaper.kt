@@ -448,7 +448,7 @@ internal fun WallpaperEditorModal(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color(0xFF0A0D14))
+            .background(Color(0xFF0F1734))
             .clickable(remember { MutableInteractionSource() }, null) {}
     ) {
         Column(
@@ -1107,7 +1107,7 @@ internal fun HomeShortcutEditorDialog(
         Box(
             Modifier
                 .fillMaxSize()
-                .background(Color(0xFF0A0D14))
+                .background(Color(0xFF0F1734))
                 .clickable(remember { MutableInteractionSource() }, null) {}
         ) {
             Column(

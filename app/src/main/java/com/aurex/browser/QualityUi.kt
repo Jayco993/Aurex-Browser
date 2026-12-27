@@ -510,7 +510,7 @@ private fun HeroQualityCard(o: QualityOption, accent: Color, dark: Boolean, onPi
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .then(if (dark) Modifier.background(Color(0xFF0A0D16).copy(alpha = 0.48f), shape) else Modifier)
+            .then(if (dark) Modifier.background(Color(0xFF0F1734).copy(alpha = 0.48f), shape) else Modifier)
             .background(
                 Brush.linearGradient(
                     listOf(
@@ -627,7 +627,7 @@ private fun AudioQualityCard(o: QualityOption, dark: Boolean, onPick: () -> Unit
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .then(if (dark) Modifier.background(Color(0xFF0A0D16).copy(alpha = 0.50f), shape) else Modifier)
+            .then(if (dark) Modifier.background(Color(0xFF0F1734).copy(alpha = 0.50f), shape) else Modifier)
             .background(MusicRed.copy(alpha = if (dark) 0.22f else 0.12f), shape)
             .border(0.8.dp, rim, shape)
     ) {

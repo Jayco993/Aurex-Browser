@@ -797,7 +797,7 @@ class PlayerActivity : ComponentActivity() {
             .putExtra(BrowserMediaService.EXTRA_HOST, hostLabel)
             .putExtra(BrowserMediaService.EXTRA_URL, artTargetUrl)
             .putExtra(BrowserMediaService.EXTRA_ART_URL, "")
-            .putExtra(BrowserMediaService.EXTRA_ACCENT, 0xFF0A84FF.toInt())
+            .putExtra(BrowserMediaService.EXTRA_ACCENT, 0xFFD46A94.toInt())
         runCatching {
             if (playing) {
                 MediaCoordinator.claim(MediaOwner.PLAYER_VIDEO, applicationContext, isSameVideoHandoff = MediaCoordinator.isOwner(MediaOwner.PLAYER_VIDEO))
@@ -1175,7 +1175,7 @@ class PlayerActivity : ComponentActivity() {
         val prefs = getSharedPreferences("liquid", Context.MODE_PRIVATE)
         backgroundPlay = prefs.getBoolean("backgroundPlay", true)
         autoPip = backgroundPlay && prefs.getBoolean("autoPip", true)
-        val accent = 0xFF0A84FF.toInt() // fixed Apple system blue
+        val accent = 0xFFD46A94.toInt() // fixed Apple system blue
 
         val filter = IntentFilter().apply {
             addAction(ACTION_PIP_TOGGLE); addAction(ACTION_PIP_AUDIO); addAction(ACTION_PIP_NEXT)
@@ -3407,7 +3407,7 @@ private fun PlayerOptionChip(
             if (selected) {
                 Modifier
                     .clip(shape)
-                    .background(Color(0xFF0A0D16).copy(alpha = 0.50f), shape)
+                    .background(Color(0xFF0F1734).copy(alpha = 0.50f), shape)
                     .background(
                         Brush.linearGradient(listOf(accent.copy(alpha = 0.34f), accent.copy(alpha = 0.16f))),
                         shape
@@ -3504,7 +3504,7 @@ private fun PanelRow(
                 Modifier
                     .clip(Capsule)
                     .background(
-                        if (selected) accent else Color(0xFF0A0D16).copy(alpha = 0.56f),
+                        if (selected) accent else Color(0xFF0F1734).copy(alpha = 0.56f),
                         Capsule
                     )
                     .padding(horizontal = 7.dp, vertical = 2.5.dp)

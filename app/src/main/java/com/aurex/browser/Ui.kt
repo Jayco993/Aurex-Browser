@@ -426,7 +426,7 @@ fun MainScreen(s: BrowserState) {
         if (!s.bare && tab.isHome && (panel == null || panel == Panel.Media)) {
             AppBackground()
         } else {
-            Box(Modifier.fillMaxSize().background(if (s.bare) Color.Black else if (LocalPalette.current.dark) Color(0xFF10141F) else LocalPalette.current.bg))
+            Box(Modifier.fillMaxSize().background(if (s.bare) Color.Black else if (LocalPalette.current.dark) Color(0xFF151C3C) else LocalPalette.current.bg))
         }
         val imeTargetOpen by remember(imeTargetInsets, navInsets, uiDensity) {
             derivedStateOf { imeTargetInsets.getBottom(uiDensity) > navInsets.getBottom(uiDensity) + 4 }
@@ -5980,7 +5980,7 @@ private fun PipActionButton(
 
 /** Fast (<0.2ms) ambient color extractor for the Audio Pill gradient: picks a rich moody shade from video artwork. */
 private fun extractPillAmbientColor(bmp: android.graphics.Bitmap?): Color {
-    if (bmp == null || bmp.isRecycled || bmp.width <= 0 || bmp.height <= 0) return Color(0xFF1D2434)
+    if (bmp == null || bmp.isRecycled || bmp.width <= 0 || bmp.height <= 0) return Color(0xFF2A3566)
     return runCatching {
         val w = bmp.width
         val h = bmp.height
@@ -6008,7 +6008,7 @@ private fun extractPillAmbientColor(bmp: android.graphics.Bitmap?): Color {
                 bestW += weight
             }
         }
-        if (bestW <= 0.01f) return@runCatching Color(0xFF1D2434)
+        if (bestW <= 0.01f) return@runCatching Color(0xFF2A3566)
         val avgR = (bestR / bestW).roundToInt().coerceIn(0, 255)
         val avgG = (bestG / bestW).roundToInt().coerceIn(0, 255)
         val avgB = (bestB / bestW).roundToInt().coerceIn(0, 255)
@@ -6017,7 +6017,7 @@ private fun extractPillAmbientColor(bmp: android.graphics.Bitmap?): Color {
         hsv[1] = if (hsv[1] < 0.12f) 0.18f else hsv[1].coerceIn(0.48f, 0.86f)
         hsv[2] = hsv[2].coerceIn(0.32f, 0.46f)
         Color(android.graphics.Color.HSVToColor(hsv))
-    }.getOrDefault(Color(0xFF1D2434))
+    }.getOrDefault(Color(0xFF2A3566))
 }
 
 /** Splits a video title into crisp primary title + short subtitle (e.g. "Song (Lyrical)" -> "Song" / "Lyrical"). */
@@ -6704,14 +6704,14 @@ private fun MiniPipOverlay(
                                     if (btnState == 2) {
                                         CircularProgressIndicator(
                                             modifier = Modifier.size(18.dp),
-                                            color = Color(0xFF0E1015),
+                                            color = Color(0xFF131A38),
                                             strokeWidth = 2.2.dp
                                         )
                                     } else {
                                         Image(
                                             painter = painterResource(if (btnState == 1) R.drawable.ic_pip_pause else R.drawable.ic_pip_play),
                                             contentDescription = null,
-                                            colorFilter = ColorFilter.tint(Color(0xFF0E1015)),
+                                            colorFilter = ColorFilter.tint(Color(0xFF131A38)),
                                             modifier = Modifier.size(19.dp)
                                         )
                                     }
@@ -7693,7 +7693,7 @@ internal fun LocalVideoPipOverlay(
             Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.36f), Color.White.copy(alpha = 0.14f)))
         }
         val blueFill = remember {
-            Brush.verticalGradient(listOf(Color(0xFF2898FF), Color(0xFF0A84FF)))
+            Brush.verticalGradient(listOf(Color(0xFFE889AE), Color(0xFFD46A94)))
         }
         val blueRim = remember {
             Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.45f), Color.White.copy(alpha = 0.14f)))
@@ -8502,7 +8502,7 @@ internal fun OnlineVideoPipOverlay(
             Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.36f), Color.White.copy(alpha = 0.14f)))
         }
         val blueFill = remember {
-            Brush.verticalGradient(listOf(Color(0xFF2898FF), Color(0xFF0A84FF)))
+            Brush.verticalGradient(listOf(Color(0xFFE889AE), Color(0xFFD46A94)))
         }
         val blueRim = remember {
             Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.45f), Color.White.copy(alpha = 0.14f)))
@@ -9324,14 +9324,14 @@ private fun BoxScope.AurexUnifiedAudioPill(
                         if (btnState == 2) {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(18.dp),
-                                color = Color(0xFF0E1015),
+                                color = Color(0xFF131A38),
                                 strokeWidth = 2.2.dp
                             )
                         } else {
                             Image(
                                 painter = painterResource(if (btnState == 1) R.drawable.ic_pip_pause else R.drawable.ic_pip_play),
                                 contentDescription = null,
-                                colorFilter = ColorFilter.tint(Color(0xFF0E1015)),
+                                colorFilter = ColorFilter.tint(Color(0xFF131A38)),
                                 modifier = Modifier.size(19.dp)
                             )
                         }

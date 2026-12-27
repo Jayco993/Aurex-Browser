@@ -599,7 +599,7 @@ internal fun PrivacyDashboardSettings(s: BrowserState) {
     ) {
         // 2x2 Breakdown Grid
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            DashStatCard("Ads blocked", "${st.adsBlocked}", Color(0xFF0A84FF), Modifier.weight(1f))
+            DashStatCard("Ads blocked", "${st.adsBlocked}", Color(0xFFD46A94), Modifier.weight(1f))
             DashStatCard("Trackers", "${st.trackersBlocked}", Color(0xFFBF5AF2), Modifier.weight(1f))
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

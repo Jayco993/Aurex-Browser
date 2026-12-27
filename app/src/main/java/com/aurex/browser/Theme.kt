@@ -156,10 +156,10 @@ object DaybreakWall {
     val Light3 = Color(0xFFFFC8B5) // warm soft peach, bottom
 
     // Dark
-    val DarkBase = Color(0xFF0A0C16)
-    val Dark1 = Color(0xFF1D2A78)  // indigo, top-left
-    val Dark2 = Color(0xFF4A2370)  // purple, right
-    val Dark3 = Color(0xFF14486E)  // deep teal-blue, bottom
+    val DarkBase = Color(0xFF121B3E)
+    val Dark1 = Color(0xFF2B4A8F)  // indigo, top-left
+    val Dark2 = Color(0xFF6B55A0)  // purple, right
+    val Dark3 = Color(0xFFB5658A)  // deep teal-blue, bottom
 }
 
 val DarkPalette = AurexPalette(
@@ -167,11 +167,11 @@ val DarkPalette = AurexPalette(
     bg = DaybreakWall.DarkBase,
     bgTop = DaybreakWall.DarkBase,
     bgBottom = DaybreakWall.DarkBase,
-    glass = Color(0xFF202638),
+    glass = Color(0xFF2A3460),
     textPrimary = Color(0xFFF4F6FC),
     textSecondary = Color(0xFFE2E6F8).copy(alpha = 0.78f),
     textTertiary = Color(0xFFB8C0DC).copy(alpha = 0.74f),
-    surfaceVariant = Color(0xFF24283C),
+    surfaceVariant = Color(0xFF343E6E),
     good = Color(0xFF30D158),
     warn = Color(0xFFFF9F0A),
     bad = Color(0xFFFF453A),
@@ -245,7 +245,7 @@ data class GlassStyle(
     val bgGlow: Float = 1.0f
 )
 
-val LocalGlassStyle = compositionLocalOf { GlassStyle(Color(0xFF0A84FF), 0.86f, true, true, true, 1.0f) }
+val LocalGlassStyle = compositionLocalOf { GlassStyle(Color(0xFFD46A94), 0.86f, true, true, true, 1.0f) }
 
 /**
  * False while a floating window or full-screen panel is playing its exit collapse animation:
@@ -436,7 +436,7 @@ fun AurexTheme(
     }
     val palette = if (dark) DarkPalette else LightPalette
     // Apple system blue is fixed: matches original Aurex default across dark and light modes.
-    val ink = if (dark) Color(0xFF0A84FF) else Color(0xFF007AFF)
+    val ink = if (dark) Color(0xFFD46A94) else Color(0xFFC4577F)
     val baseTextStyle = remember(dark) {
         TextStyle(color = palette.textPrimary, fontSize = 15.sp, letterSpacing = (-0.24).sp)
     }
@@ -889,8 +889,9 @@ internal object StaticDaybreakCache {
 }
 
 @Composable
-fun AppBackground(modifier: Modifier = Modifier) {
+fun AppBackground(modifier: Modifier = Modifier, art: String? = null) {
     val dark = LocalPalette.current.dark
+    if (art != null && screenArtLayer(art, dark, modifier)) return
     val strength = LocalGlassStyle.current.bgGlow.coerceIn(0f, 1f)
     val baseMix = (strength * 2.5f).coerceIn(0f, 1f)
     val targetBase = if (dark) {
@@ -1008,6 +1009,27 @@ fun AppBackground(modifier: Modifier = Modifier) {
                     rx = w * (0.64f + 0.07f * cs1b), ry = h * (0.44f + 0.05f * cs2),
                     color = c1, alphaScale = strength
                 )
+            }
+            .drawBehind {
+                // Night sky: fixed stars and a soft pink cloud bank. Drawn once per size, no animation.
+                if (!dark || strength <= 0.005f) return@drawBehind
+                val w = size.width
+                val h = size.height
+                for (i in 0 until 70) {
+                    val x = ((i * 137 + 29) % 997) / 997f
+                    val y = ((i * 571 + 83) % 991) / 991f
+                    drawCircle(
+                        color = Color.White.copy(alpha = (0.18f + (i % 5) * 0.09f) * strength),
+                        radius = (0.6f + (i % 3) * 0.45f) * density,
+                        center = Offset(x * w, y * h * 0.8f)
+                    )
+                }
+                val cloud = androidx.compose.ui.graphics.Path()
+                for (i in 0..8) {
+                    val r = w * (0.11f + (i % 3) * 0.035f)
+                    cloud.addOval(androidx.compose.ui.geometry.Rect(Offset(w * i / 8f, h - r * 0.35f), r))
+                }
+                drawPath(cloud, Color(0xFFF2A7B8).copy(alpha = 0.16f * strength))
             }
     )
 }
@@ -1338,7 +1360,7 @@ fun Modifier.groupedSurface(shape: Shape = CardShape, reactive: Boolean = false)
     val dark = p.dark
     val glow = s.bgGlow.coerceIn(0f, 1f)
     if (PerfTier.lightGpu) {
-        val fillCol = if (dark) Color(0xFF212639).copy(alpha = 0.90f - 0.14f * glow)
+        val fillCol = if (dark) Color(0xFF2A3460).copy(alpha = 0.90f - 0.14f * glow)
                       else Color(0xFFFAFCFF).copy(alpha = 0.96f - 0.12f * glow)
         val rimCol = if (dark) Color.White.copy(alpha = 0.16f) else Color(0xFF28325A).copy(alpha = 0.12f)
         return@composed this.clip(shape).background(fillCol).border(0.85.dp, rimCol, shape)
@@ -1358,9 +1380,9 @@ fun Modifier.groupedSurface(shape: Shape = CardShape, reactive: Boolean = false)
             val midA = 0.90f - 0.32f * t
             val botA = 0.93f - 0.28f * t
             Brush.verticalGradient(
-                0f to Color(0xFF2E344B).copy(alpha = topA),
-                0.48f to Color(0xFF23283D).copy(alpha = midA),
-                1f to Color(0xFF1A1E30).copy(alpha = botA)
+                0f to Color(0xFF3A4478).copy(alpha = topA),
+                0.48f to Color(0xFF2C3662).copy(alpha = midA),
+                1f to Color(0xFF212A52).copy(alpha = botA)
             )
         } else {
             // Matches daybreak-background.css (--glass: rgba(255,255,255,0.58)) at 100% glow for true frosted translucency
@@ -1421,7 +1443,7 @@ fun Modifier.liquidGlassBar(shape: Shape = Capsule, blurProgress: () -> Float = 
             } else {
                 val h = 1.25.dp.toPx()
                 val clear = Color.White.copy(alpha = 0f)
-                val cyan = Color(0xFF8BE2FF)
+                val cyan = Color(0xFFFFC2D4)
                 val topY = h
                 val botY = size.height - h * 2.2f
                 val w1 = size.width * 0.78f
@@ -1455,7 +1477,7 @@ fun Modifier.glassTile(
 ): Modifier = composed {
     val p = LocalPalette.current
     val dark = p.dark
-    val darkUnderlay = Color(0xFF1E2432)
+    val darkUnderlay = Color(0xFF252F5C)
     val rim = Brush.verticalGradient(
         0f to Color.White.copy(alpha = if (dark) 0.22f else 0.88f),
         1f to (if (dark) Color.White.copy(alpha = 0.06f) else Color.Black.copy(alpha = 0.08f))

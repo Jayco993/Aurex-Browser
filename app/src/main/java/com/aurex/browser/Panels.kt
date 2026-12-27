@@ -86,7 +86,13 @@ import kotlinx.coroutines.launch
 fun PanelHost(s: BrowserState, panel: Panel, onClose: () -> Unit, onPanel: (Panel) -> Unit = {}) {
     val bgBackdrop = remember { GlassBackdrop() }
     Box(Modifier.fillMaxSize().edgeSwipeBack(enabled = s.swipeEdgeBack && panel != Panel.Settings, onBack = onClose)) {
-        AppBackground()
+        AppBackground(
+            art = when (panel) {
+                Panel.Settings -> "settings"
+                Panel.Downloads -> "downloads"
+                else -> null
+            }
+        )
         androidx.compose.runtime.CompositionLocalProvider(LocalGlassBackdrop provides bgBackdrop) {
             Box(Modifier.fillMaxSize().statusBarsPadding()) {
                 when (panel) {
@@ -1633,7 +1639,7 @@ private fun fileTypeIcon(d: DlItem): Pair<ImageVector, Color> {
         else -> when (ext) {
             "exe", "msi", "deb", "rpm", "appimage" -> Pair(AppleIcons.Installer, Color(0xFF64D2FF))
             "kt", "java", "py", "js", "ts", "c", "cpp", "sh", "lua", "css", "sql" -> Pair(AppleIcons.Code, Color(0xFF5AC8FA))
-            else -> Pair(AppleIcons.Doc, Color(0xFF0A84FF))
+            else -> Pair(AppleIcons.Doc, Color(0xFFD46A94))
         }
     }
 }

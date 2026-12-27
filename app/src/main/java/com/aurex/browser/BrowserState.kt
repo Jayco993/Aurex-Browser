@@ -255,7 +255,7 @@ data class TabMemStats(
 )
 
 val TAB_GROUP_COLORS = listOf(
-    0xFF0A84FF.toInt(), // Blue
+    0xFFD46A94.toInt(), // Blue
     0xFFBF5AF2.toInt(), // Purple
     0xFFFF375F.toInt(), // Pink
     0xFFFF453A.toInt(), // Red
@@ -278,7 +278,7 @@ data class ScreenshotData(
     val fullPage: Boolean,
     val title: String,
     val screens: Float = 1f,
-    val background: Int = 0xFF10141F.toInt(),
+    val background: Int = 0xFF151C3C.toInt(),
     val sessionDir: java.io.File? = null,
     val strips: List<ShotStrip> = emptyList(),
     val inlineBitmap: Bitmap? = null,
@@ -5153,7 +5153,7 @@ class BrowserState(private val act: Activity) {
     }
 
     // Appearance / feel
-    var accent by mutableIntStateOf(0xFF0A84FF.toInt()) // fixed Apple system blue
+    var accent by mutableIntStateOf(0xFFD46A94.toInt()) // fixed Apple system blue
     var glass by mutableFloatStateOf(prefs.getFloat("glass", 0.86f))
     /** Daybreak dynamic background glow intensity (0f = Off / pure base, 1f = 100% maximum glow). */
     var bgGlow by mutableFloatStateOf(run {
@@ -7060,7 +7060,7 @@ private val DEFAULT_VIDEO_POSTER: Bitmap by lazy { Bitmap.createBitmap(16, 16, B
             save()
             nowDark = darkOnFor(tab.url, tab)
         }
-        tab.web?.setBackgroundColor(if (nowDark) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt())
+        tab.web?.setBackgroundColor(if (nowDark) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt())
         refreshDarkEngine()
         if (DarkEngine.needsReloadOnFlip(key) && tab.url.startsWith("http", true)) {
             reloadForThemeChange(tab)
@@ -7471,7 +7471,7 @@ private val DEFAULT_VIDEO_POSTER: Bitmap by lazy { Bitmap.createBitmap(16, 16, B
         tab.loadedDarkWeb = siteDark
         tab.freshReloadOnce = true
         w.stopLoading()
-        w.setBackgroundColor(if (siteDark) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt())
+        w.setBackgroundColor(if (siteDark) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt())
         runCatching { w.settings.cacheMode = WebSettings.LOAD_NO_CACHE }
         val hdr = HashMap<String, String>()
         hdr["Cache-Control"] = "no-cache"
@@ -7498,7 +7498,7 @@ private val DEFAULT_VIDEO_POSTER: Bitmap by lazy { Bitmap.createBitmap(16, 16, B
         tabs.forEach { t ->
             val w = t.web ?: return@forEach
             val siteDark = darkOnFor(t.url, t)
-            w.setBackgroundColor(if (siteDark) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt())
+            w.setBackgroundColor(if (siteDark) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt())
         }
         refreshDarkEngine()
         if (themeChanged || webChanged || forceReloadActive) {
@@ -9678,7 +9678,7 @@ private val DEFAULT_VIDEO_POSTER: Bitmap by lazy { Bitmap.createBitmap(16, 16, B
         val handsOff = isHandsOffHost(runCatching { web.url }.getOrNull() ?: tab.url)
         barVisible = false
         val title = tab.title.ifBlank { hostOf(tab.url).ifBlank { "Webpage" } }
-        val pageBg = if (darkOnFor(tab.url, tab)) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt()
+        val pageBg = if (darkOnFor(tab.url, tab)) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt()
         dismissScreenshot()
         val session = LongShot(web, pageBg, singleScreenOnly = singleScreen, noJsMode = handsOff) { res, message ->
             shotSession = null
@@ -9881,7 +9881,7 @@ private val DEFAULT_VIDEO_POSTER: Bitmap by lazy { Bitmap.createBitmap(16, 16, B
                 (w as? AurexWebView)?.setPreferredUa(if (desktopOnFor(t.url, t)) DESKTOP_UA else null)
                 CookieManager.getInstance().setAcceptThirdPartyCookies(w, !t.incognito && thirdPartyCookies)
                 val sd = darkOnFor(t.url, t)
-                w.setBackgroundColor(if (sd) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt())
+                w.setBackgroundColor(if (sd) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt())
                 installEarlyScript(t)
             }
         }
@@ -10196,7 +10196,7 @@ private val DEFAULT_VIDEO_POSTER: Bitmap by lazy { Bitmap.createBitmap(16, 16, B
         } else {
             val ch = label.firstOrNull { it.isLetterOrDigit() }?.uppercaseChar()?.toString() ?: "A"
             val tp = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-                color = 0xFF0A84FF.toInt()
+                color = 0xFFD46A94.toInt()
                 textSize = 96f
                 typeface = android.graphics.Typeface.DEFAULT_BOLD
                 textAlign = android.graphics.Paint.Align.CENTER
@@ -10631,7 +10631,7 @@ private val DEFAULT_VIDEO_POSTER: Bitmap by lazy { Bitmap.createBitmap(16, 16, B
         dohMode = 0; dohCustomUrl = ""; AurexDns.configure(0, "")
         clearOnExitHistory = false; clearOnExitCookies = false; clearOnExitCache = false; permAutoResetDays = 30
         dnt = true; thirdPartyCookies = false; incognitoLock = false
-        accent = 0xFF0A84FF.toInt()
+        accent = 0xFFD46A94.toInt()
         glass = 0.86f; haptics = true; hapticLevel = 3; Haptics.applyIntensity(3)
         reducedMotion = false; PerfTier.applyReducedMotion(false)
         dynamicIsland = true; NotifIsland.enabled = true; glow = true
@@ -11717,7 +11717,7 @@ private val DEFAULT_VIDEO_POSTER: Bitmap by lazy { Bitmap.createBitmap(16, 16, B
         }
     }
 
-    private fun webBackground(): Int = if (darkWebEnabled()) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt()
+    private fun webBackground(): Int = if (darkWebEnabled()) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt()
 
     @SuppressLint("SetJavaScriptEnabled", "JavascriptInterface")
     private fun createWeb(tab: Tab): WebView = (spareWebView?.also { spareWebView = null } ?: AurexWebView(act)).apply {
@@ -12425,7 +12425,7 @@ private val DEFAULT_VIDEO_POSTER: Bitmap by lazy { Bitmap.createBitmap(16, 16, B
 
             override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
                 val sdStart = darkOnFor(url, tab)
-                val targetBg = if (sdStart) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt()
+                val targetBg = if (sdStart) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt()
                 if ((view.background as? android.graphics.drawable.ColorDrawable)?.color != targetBg) {
                     view.setBackgroundColor(targetBg)
                 }
@@ -12671,7 +12671,7 @@ private val DEFAULT_VIDEO_POSTER: Bitmap by lazy { Bitmap.createBitmap(16, 16, B
                     }
                 }
                 val darkEnabled = darkOnFor(url, tab)
-                val finBg = if (darkEnabled) 0xFF10141F.toInt() else 0xFFFFFFFF.toInt()
+                val finBg = if (darkEnabled) 0xFF151C3C.toInt() else 0xFFFFFFFF.toInt()
                 if ((view.background as? android.graphics.drawable.ColorDrawable)?.color != finBg) {
                     view.setBackgroundColor(finBg)
                 }
