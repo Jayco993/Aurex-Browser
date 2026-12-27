@@ -1315,12 +1315,13 @@ fun Modifier.tintedGlass(shape: Shape, tint: Color, swell: Float = 0.075f): Modi
     m = m
         .clip(shape)
         .background(
-            Brush.verticalGradient(
+            if (dark && tint == Night.Accent) Night.glow else Brush.verticalGradient(
                 0f to lit.copy(alpha = 0.88f),
                 0.55f to tint.copy(alpha = 0.84f),
                 1f to deep.copy(alpha = 0.90f)
             )
         )
+    if (dark && tint == Night.Accent) m = m.nightSparkle()
     if (highFidelity) {
         m = m.background(
             Brush.verticalGradient(
@@ -1363,7 +1364,9 @@ fun Modifier.groupedSurface(shape: Shape = CardShape, reactive: Boolean = false)
         val fillCol = if (dark) Color(0xFF2A3460).copy(alpha = 0.90f - 0.14f * glow)
                       else Color(0xFFFAFCFF).copy(alpha = 0.96f - 0.12f * glow)
         val rimCol = if (dark) Color.White.copy(alpha = 0.16f) else Color(0xFF28325A).copy(alpha = 0.12f)
-        return@composed this.clip(shape).background(fillCol).border(0.85.dp, rimCol, shape)
+        val edge = if (dark) this.clip(shape).background(fillCol).border(1.dp, Night.rimSoft, shape)
+                   else this.clip(shape).background(fillCol).border(0.85.dp, rimCol, shape)
+        return@composed edge
     }
     val highFidelity = Build.VERSION.SDK_INT >= 29
 
@@ -1422,7 +1425,7 @@ fun Modifier.groupedSurface(shape: Shape = CardShape, reactive: Boolean = false)
         } else root
     ).clip(shape).background(fillBrush)
 
-    base.border(if (dark) 0.95.dp else 1.05.dp, rim, shape)
+    base.border(if (dark) 1.1.dp else 1.05.dp, if (dark) Night.rimSoft else rim, shape)
 }
 
 /**
@@ -1437,6 +1440,7 @@ fun Modifier.liquidGlassBar(shape: Shape = Capsule, blurProgress: () -> Float = 
     val pulseMod = if (barTouch != null && barScope != null) this.glassBarPulse(barTouch, barScope) else this
     pulseMod
         .liquidGlass(shape, 1.08f, 0f, reactive = false, blurProgress = blurProgress)
+        .then(if (dark) Modifier.background(Night.fill, shape, alpha = 0.30f).border(1.2.dp, Night.rim, shape) else Modifier)
         .drawWithCache {
             if (PerfTier.low) {
                 onDrawWithContent { drawContent() }
@@ -1483,19 +1487,16 @@ fun Modifier.glassTile(
         1f to (if (dark) Color.White.copy(alpha = 0.06f) else Color.Black.copy(alpha = 0.08f))
     )
     if (dark && tint == Color.White) {
-        // Smoked dark quartz prevents bright thumbnails underneath from turning chips into pale unreadable grey!
-        val smokeA = (0.36f + alpha * 1.4f).coerceIn(0.42f, 0.66f)
         this
             .clip(shape)
-            .background(darkUnderlay.copy(alpha = smokeA))
-            .background(Color.White.copy(alpha = 0.055f))
-            .border(0.65.dp, rim, shape)
+            .background(Night.fill, alpha = (0.48f + alpha).coerceIn(0.54f, 0.80f))
+            .border(1.1.dp, Night.rimSoft, shape)
     } else if (dark) {
         this
             .clip(shape)
             .background(darkUnderlay.copy(alpha = 0.38f))
             .background(tint.copy(alpha = (alpha * 1.55f).coerceIn(0.16f, 0.36f)))
-            .border(0.65.dp, rim, shape)
+            .border(1.1.dp, Night.rimSoft, shape)
     } else {
         val base = if (tint == Color.White) {
             Color(0xFF0F172A).copy(alpha = (0.065f + alpha * 0.30f).coerceIn(0.065f, 0.13f))

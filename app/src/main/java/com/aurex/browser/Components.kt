@@ -351,8 +351,8 @@ fun GlassPillButton(
 
 // Liquid-glass switch (iOS 26 style): 51x31 track, system green when on, a white pill thumb that
 // turns into a bigger clear glass lens while it is pressed and while it travels.
-private val SwitchGreen = Color(0xFF34C759)
-private val SwitchGreenDark = Color(0xFF30D158)
+private val SwitchGreen = Color(0xFFD46A94)
+private val SwitchGreenDark = Color(0xFFE56FA6)
 
 /**
  * The shared glass "lens" of the switch and the slider: a clear capsule with a soft depth shadow outside,
@@ -735,11 +735,7 @@ fun GlassSegmented(
     )
     val thumbFill = remember(dark, style.accent) {
         if (dark) {
-            Brush.verticalGradient(
-                0f to Color.White.copy(alpha = 0.24f),
-                0.5f to Color(0xFF636366).copy(alpha = 0.62f),
-                1f to Color(0xFF48484A).copy(alpha = 0.68f)
-            )
+            Night.glow
         } else {
             Brush.verticalGradient(
                 0f to Color.White,
@@ -749,10 +745,7 @@ fun GlassSegmented(
     }
     val thumbRim = remember(dark, style.accent) {
         if (dark) {
-            Brush.verticalGradient(
-                0f to Color.White.copy(alpha = 0.42f),
-                1f to Color.White.copy(alpha = 0.10f)
-            )
+            Night.rim
         } else {
             Brush.verticalGradient(
                 0f to style.accent.copy(alpha = 0.34f),

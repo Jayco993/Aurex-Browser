@@ -237,12 +237,17 @@ private fun SGroup(header: String? = null, footer: String? = null, build: SBuild
 @Composable
 private fun Squircle(icon: ImageVector, color: Color, size: Dp = 27.dp) {
     val shape = RoundedCornerShape(size * 0.28f)
-    val glyph = if (color == cBlue || color == cRed || color == cPurple || color == cIndigo) Color(0xFFFFC2D4) else Color(0xFFFAE4DC)
+    val tile = when (color) {
+        cBlue, cRed -> listOf(Color(0xFFF484B4), Color(0xFF9A55B8))
+        cPurple, cIndigo -> listOf(Color(0xFFB194F5), Color(0xFF5750B8))
+        cOrange -> listOf(Color(0xFFFFC98A), Color(0xFFD0689A))
+        else -> listOf(Color(0xFF7FC0FF), Color(0xFF4652B8))
+    }
     Box(
         Modifier
             .size(size)
             .clip(shape)
-            .background(Brush.verticalGradient(listOf(Color(0xFF56699F), Color(0xFF3F5089))))
+            .background(Brush.linearGradient(tile))
             .border(
                 0.6.dp,
                 Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.45f), Color.White.copy(alpha = 0.06f))),
@@ -250,7 +255,7 @@ private fun Squircle(icon: ImageVector, color: Color, size: Dp = 27.dp) {
             ),
         contentAlignment = Alignment.Center
     ) {
-        Icon(icon, null, tint = glyph, modifier = Modifier.size(size * 0.58f))
+        Icon(icon, null, tint = Color.White, modifier = Modifier.size(size * 0.58f))
     }
 }
 
